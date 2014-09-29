@@ -4,6 +4,6 @@ This wiki is the main source of documentation for developers working with StartA
 
 ## Quick navigation
 
-| Android Documentation   |  iOS Documentation   | Support                       
+| Android |  iOS | Support                       
 |---|---|---
-| [<img src="https://raw.githubusercontent.com/wiki/StartApp-SDK/Documentation/images/android-icon.png">](Android-InApp-&-InApp-Plus-Documentation) | [<img src="https://raw.githubusercontent.com/wiki/StartApp-SDK/Documentation/images/ios-icon.png">](iOS-InApp-Documentation)| [<img src="https://raw.githubusercontent.com/wiki/StartApp-SDK/Documentation/images/support-icon.png" >](https://support.startapp.com/home) 
+| [<img src="https://raw.githubusercontent.com/wiki/StartApp-SDK/Documentation/images/android-icon.png" width="117px" height="133px">](Android-documentation) | [<img src="https://raw.githubusercontent.com/wiki/StartApp-SDK/Documentation/images/ios-icon.png" width="117px"  height="133px">](iOS-documentation)| [<img src="https://raw.githubusercontent.com/wiki/StartApp-SDK/Documentation/images/support-icon.png" width="117px" height="115px">](https://support.startapp.com/home) 

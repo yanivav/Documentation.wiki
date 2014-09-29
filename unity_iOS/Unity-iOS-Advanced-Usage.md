@@ -294,7 +294,7 @@ _STASplashLoadingIndicatorTypeDots_
 ####►Change loading indicator's position (for user-defined mode)
 The loading indicator is displayed by default on the center of the screen. You can choose however to set a custom position.
 
-**Parameter:** 
+**Parameter:**   
 _loadingIndicatorCenterPoint.x_  
 _loadingIndicatorCenterPoint.y_  
  

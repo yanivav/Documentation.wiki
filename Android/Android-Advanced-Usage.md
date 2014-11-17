@@ -1,6 +1,22 @@
 <a name="top" />
 ######This section describes advanced usage and personal customization options and is not mandatory for the integration.
 
+<a name="HideBanner" />
+##Hiding the Banner
+In order to hide an already displayed banner, find the banner's view and use the ``hideBanner()`` method. 
+
+**For example:**  
+```java
+Banner banner = (com.startapp.android.publish.banner.Banner) findViewById(R.id.startAppBanner); 
+banner.hideBanner();
+```
+
+Where ``R.id.startAppBanner`` is the banner's id from the layout XML file.
+
+In order to show the banner again, simply use the showBanner() method.
+
+[Back to top](#top)
+
 <a name="SelectBanner" />
 ##Selecting Banner Type
 Three types of banners are provided, as follows:
@@ -12,7 +28,7 @@ Standard (2D) Banner  | A standard (two dimensional) banner
 3D Banner   | A three dimensional rotating banner
 
 We highly recommend adding an Automatic banner, which automatically selects whether to display a Standard banner or a 3D banner. The banner remains displayed throughout the entire Activity life-cycle. 
-To add the automatic banner, please refer to [Step 4, Showing Banners](Android-InApp-&-InApp-Plus-Documentation#step4). If you do not wish to add the Automatic Banner, use one of the following options:
+To add the automatic banner, please refer to [Step 4, Showing Banners](Android-InApp-Documentation#step4). If you do not wish to add the Automatic Banner, use one of the following options:
 
 ####Loading a Standard Banner
 Add the following View inside your Activity layout .XML:
@@ -39,10 +55,32 @@ Add the following View inside your Activity layout .XML:
 
 [Back to top](#top)
 
+<a name="AddBannerProgrammatically" />
+##Adding a banner programmatically 
+You can add a banner programmatically, instead of using the layout XML.
+
+For example, this is a basic example of adding a center-aligned banner to the bottom of the layout:
+```java
+// Get the Main relative layout of the entire activity
+RelativeLayout mainLayout = (RelativeLayout)findViewById(R.id.mainLayout);   
+// Define StartApp Banner
+Banner startAppBanner = new Banner(this);
+RelativeLayout.LayoutParams bannerParameters =
+			new RelativeLayout.LayoutParams(
+						RelativeLayout.LayoutParams.WRAP_CONTENT,
+						RelativeLayout.LayoutParams.WRAP_CONTENT);
+bannerParameters.addRule(RelativeLayout.CENTER_HORIZONTAL);
+bannerParameters.addRule(RelativeLayout.ALIGN_PARENT_BOTTOM);    
+// Add to main Layout
+mainLayout.addView(startAppBanner, bannerParameters);
+```
+
+[Back to top](#top)
+
 <a name="SelectInterstitial" />
 ##Selecting Interstitial Ad Type
 We highly recommend using our Automatic mode, which automatically selects the best Interstitial Ad to display, meaning the type of Ads that will generate the most revenue for you.  
-To add an automatic Interstitial Ad, please refer to [Step 5, Showing Interstitial Ads](Android-InApp-&-InApp-Plus-Documentation#step5). 
+To add an automatic Interstitial Ad, please refer to [Step 5, Showing Interstitial Ads](Android-InApp-Documentation#step5). 
 If you do not wish to use the automatic mode, ``startAppAd.loadAd()`` can be directed to load specific Ads to be shown later using the AdMode parameter. The options for the AdMode parameter are:
 
 **Parameter Name** | **Description** | **Specific Ad Load Example**
@@ -130,6 +168,10 @@ public void adHidden(Ad ad) {
 @Override
 public void adDisplayed(Ad ad) {
 }
+
+@Override
+public void adClicked(Ad ad) {
+}
 ```
 
 **Example**
@@ -140,6 +182,9 @@ startAppAd.showAd(new AdDisplayListener() {
     }
     @Override
     public void adDisplayed(Ad ad) {
+    }
+    @Override
+    public void adClicked(Ad ad) {
     }
 });
 ```
@@ -434,7 +479,7 @@ Get the ad's package name in the Google Play store (for example, "com.startapp.q
 Call this method when you show the ad in your application. 
 
 ######Parameters<br></br>
-*this* - the context of the host app 
+*context* – the context of the host activity
 
 #####► To be called when the user clicks on the ad
 > **``public void sendClick(Context context)``**<br></br>
@@ -442,6 +487,6 @@ Call this method when you show the ad in your application.
 Call this method when the user clicks on the ad.  
 
 ######Parameters<br></br>
-*this* - the context of the host app 
+*context* – the context of the host activity
 
 [Back to top](#top)

@@ -1,7 +1,12 @@
 <a name="top" />
 
+######This section describes advanced usage and personal customization options and is not mandatory for the integration.
+
 <a name="banner-type" />
-##Selecting Banner Type
+##Customizing your Banner
+You can show a specific banner type, or hide the banner in a specific screen or during a specific scene.
+
+###Selecting Banner Type
 There are 3 different types of banners:
 
 **Banner Type** | **Description**
@@ -15,59 +20,51 @@ We highly recommend adding an Automatic banner, which automatically selects whet
 To add a banner to your application add the following code in the appropriate place:
 
 **1.** Import the SDK namespace
-``` java
+```csharp
 using StartApp;
 ```
 
 **2.** Display the banner
-```java
+```csharp
 void Start () {
+     #if UNITY_ANDROID
      StartAppWrapper.addBanner( 
-           StartAppWrapper.BannerType,
-	       StartAppWrapper.BannerPosition);
+           StartAppWrapper.BannerType.AUTOMATIC,
+	       StartAppWrapper.BannerPosition.BOTTOM);
+     #endif
 }
 ```
 
-**Parameters:**
+**Parameters**
 
-**BannerType** - type of banner. Can receive one of the following:
+_BannerType_ - type of banner. Can receive one of the following:
 <br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> StartAppWrapper.BannerType.AUTOMATIC
 <br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> StartAppWrapper.BannerType.STANDARD
 <br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> StartAppWrapper.BannerType.THREED
 
-**BannerPosition** - position of the banner. Can receive one of the following:
+_BannerPosition_ - position of the banner. Can receive one of the following:
 <br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> StartAppWrapper.BannerPosition.BOTTOM
 <br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> StartAppWrapper.BannerPosition.TOP
 
-[Back to top](#top)
+###Hiding the Banner
+In order to hide an already displayed banner, use the ``removeBanner()`` method. Simply pass the position of the banner you want to hide. 
 
+**For example:**  
+```csharp
+#if UNITY_ANDROID
+StartAppWrapper.removeBanner(StartAppWrapper.BannerPosition.BOTTOM);
+#endif
+```
 
-######This section describes advanced usage and personal customization options and is not mandatory for the integration.
-
-<a name="home-back" />
-##Using Home and Back separately
-You can use the exit ad with home or back separately, just do one of the following:
-
-<br></br><img src="./iOS/images/V.png" width="12px" /> Add the StartApp 'home' plugin to your Unity project:
-The plugin will show an ad when a user presses the 'home' button
-*1.* Copy the _StartAppHomePlugin.cs_ to the Assets folder.
-*2.* Drag the _StartAppHomePlugin.cs_ to a components in your scene.
-<br></br><img src="./iOS/images/V.png" width="12px" /> Add the StartApp 'back' plugin to your Unity project:
-The plugin will show an ad when a user presses the 'back' button
-*1.* Copy the _StartAppBackPlugin.cs_ to the Assets folder.
-*2.* Drag the _StartAppBackPlugin.cs_ to a components in your scene.
-
-> **NOTE:**
-> There is no need to implement exit on the 'back' button in these places as the plugin will exit the application after showing the ad.
+In order to show the banner again, simply use the addBanner() method as described in ["Showing Banners"](Android-InApp-Unity-Documentation#step5).
 
 [Back to top](#top)
-
 
 <a name="load-callback" />
 ##Adding a callback when Ad has been loaded
 
 ``StartAppWrapper.loadAd()`` can get an implementation of *AdEventListener* as a parameter. In case you want to get a callback for the ad load, pass the object which implements *StartAppWrapper.AdEventListener* as a parameter to the method. This object should implement the following methods:
-```java
+```csharp
 public void onReceiveAd(){
 }
 public void onFailedToReceiveAd(){
@@ -75,13 +72,15 @@ public void onFailedToReceiveAd(){
 ```
 
 <a name="show-callback" />
-##Adding a callback when Ad has been loaded
+##Adding a callback when Ad has been displayed or clicked
 
 ``StartAppWrapper.showAd()`` can get an implementation of *AdDisplayListener* as a parameter. In case you want to get a callback for the ad show, pass the object which implements *StartAppWrapper.AdDisplayListener* as a parameter of the method. This object should implement the following methods:
-```java
+```csharp
 public void adHidden(){
 }
 public void adDisplayed(){
+}
+public void adClicked(){
 }
 ```
 

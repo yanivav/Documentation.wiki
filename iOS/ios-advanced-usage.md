@@ -336,7 +336,7 @@ In your view controller, initialize STAStartAppAd within the viewDidLoad() metho
 ###Using Native Ad delegates
 Set your view controller as a delegate so it is able to receive callbacks from the native ad.
 
-1.Add the STADelegateProtocol to the header file
+1. Add the STADelegateProtocol to the header file
  ```objectivec
  @interface YourViewController : UIViewController <STADelegateProtocol>
  {

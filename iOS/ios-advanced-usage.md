@@ -338,21 +338,21 @@ Set your view controller as a delegate so it is able to receive callbacks from t
 
 1.Add the STADelegateProtocol to the header file
  ```objectivec
-@interface YourViewController : UIViewController <STADelegateProtocol>
-{
-    STAStartAppNativeAd *startAppNativeAd;    
-} 
+ @interface YourViewController : UIViewController <STADelegateProtocol>
+ {
+     STAStartAppNativeAd *startAppNativeAd;    
+ } 
  ```
 
 2. Implement the following functions:
  ```objectivec
-- (void) didLoadAd:(STAAbstractAd*)ad;
-- (void) failedLoadAd:(STAAbstractAd*)ad withError:(NSError *)error;
+ - (void) didLoadAd:(STAAbstractAd*)ad;
+ - (void) failedLoadAd:(STAAbstractAd*)ad withError:(NSError *)error;
  ```
 
 3. Load an ad using ``loadAdWithDelegate``:
  ```objectivec
-[startAppNativeAd loadAdWithDelegate:self];
+ [startAppNativeAd loadAdWithDelegate:self];
  ```
 
 ###Using Native Ad Preferences

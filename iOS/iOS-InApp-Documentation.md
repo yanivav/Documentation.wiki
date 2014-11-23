@@ -1,6 +1,6 @@
 <a name="top" />
 
-**Last SDK Version: 2.3.2**
+**Last SDK Version: 2.3.3**
 
 **For Swift documentation, please [click here](https://github.com/StartApp-SDK/Documentation/wiki/iOS-Swift-InApp-Documentation).**
 
@@ -265,6 +265,15 @@ Value | Position | Behavior
 > If you wish to use a fixed origin for the banner, please refer to the ["Advanced Manual"](ios-advanced-usage)
 
 [Back to top](#top)
+
+<a name="Native" />
+##Native Ads
+A "Native Ad" is a raw representation of an ad without any pre-defined wrapping UI, which gives you the freedom to design and control the ad exactly as you want. Using Native Ads, you can design an ad experience that perfectly fits your application's scene, content and functionality.
+
+For a full integration guide, please refer to the ["Using Native Ads"](ios-advanced-usage#using-native-ads) section under the ["Advanced Usage"](ios-advanced-usage#using-native-ads) page.
+
+[Back to top](#top)
+
 
 <a name="Demographic" />
 ##Enjoy Higher eCPM with Demographic-Targeted Ads

@@ -334,7 +334,8 @@ In your view controller, initialize STAStartAppAd within the viewDidLoad() metho
 
 
 ###Using Native Ad delegates
-Set your view controller as a delegate so it is able to receive callbacks from the native ad
+Set your view controller as a delegate so it is able to receive callbacks from the native ad  
+
 1.Add the STADelegateProtocol to the header file
 ```objectivec
 @interface YourViewController : UIViewController <STADelegateProtocol>
@@ -362,7 +363,7 @@ In order to use the STANativeAdPreferences object, simply use it when loading th
 [startAppNativeAd loadAdWithNativeAdPreferences:pref];
 ```
 
-Example - load 4 native ads with 100x100 icons, send lat/lon and register for callbacks.
+Example: load 4 native ads with 100x100 icons, send lat/lon and register for callbacks:  
 ```objectivec
 // YourViewController.m 
 
@@ -388,17 +389,18 @@ After initializing and loading your **STAStartAppNativeAd**  object, use the **S
 
 Usage:
 ```objectivec
-	STANativeAdDetails *adDetails = [startAppNativeAd.adsDetails objectAtIndex:indexPath.row];
-    titleLabel.text=[[startAppNativeAd.adsDetails objectAtIndex:indexPath.row] title];
-    descriptionLabel.text=[[startAppNativeAd.adsDetails objectAtIndex:indexPath.row] description];
-    imageView.image=[[startAppNativeAd.adsDetails objectAtIndex:indexPath.row] imageBitmap];
+STANativeAdDetails *adDetails = [startAppNativeAd.adsDetails objectAtIndex:indexPath.row];
+titleLabel.text=[[startAppNativeAd.adsDetails objectAtIndex:indexPath.row] title];
+descriptionLabel.text=[[startAppNativeAd.adsDetails objectAtIndex:indexPath.row] description];
+imageView.image=[[startAppNativeAd.adsDetails objectAtIndex:indexPath.row] imageBitmap];
 ```
 
 > **Note:** It is possible to get less ads than you requested. It is also possible that no ad will be returned. In this case you will receive an empty array.
 
 ###Showing and Clicking a Native Ad
-+ Once you decide to actually show a native ad, you must call the ``[adDetails sendImpression]`` method.
-+ Once the user clicks on the ad, you must call ``[adDetails sendClick]`` method.
+Once you decide to actually show a native ad, you must call the ``[adDetails sendImpression]`` method.  
+  
+Once the user clicks on the ad, you must call ``[adDetails sendClick]`` method.  
 
 <a name="NativeAdPreferencesAPI" />
 ###NativeAdPreferences API

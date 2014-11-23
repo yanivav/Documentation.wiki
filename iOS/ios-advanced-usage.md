@@ -332,6 +332,7 @@ In your view controller, initialize STAStartAppAd within the viewDidLoad() metho
 }
 ```
 
+You can check if the ad has been loaded, using  ``startAppNativeAd.adIsLoaded;``.
 
 ###Using Native Ad delegates
 Set your view controller as a delegate so it is able to receive callbacks from the native ad.
@@ -354,8 +355,6 @@ Set your view controller as a delegate so it is able to receive callbacks from t
  ```objectivec
  [startAppNativeAd loadAdWithDelegate:self];
  ```
- 
-You can check if the ad has been loaded, using  ``startAppNativeAd.adIsLoaded;``.
 
 ###Using Native Ad Preferences
 **STANativeAdPreferences** can be used to customize some of the native ad properties to suit your needs, such as the number of ads to load, the image size of the ad, or whether the image should be pre-cached or not. For a full description of the NativeAdPreferences object, please refer to [NativeAdPreferences API](#NativeAdPreferencesAPI).

@@ -337,23 +337,23 @@ In your view controller, initialize STAStartAppAd within the viewDidLoad() metho
 Set your view controller as a delegate so it is able to receive callbacks from the native ad  
 
 1.Add the STADelegateProtocol to the header file
-```objectivec
+ ```objectivec
 @interface YourViewController : UIViewController <STADelegateProtocol>
 {
     STAStartAppNativeAd *startAppNativeAd;    
 } 
-```
+ ```
 
 2. Implement the following functions:
-```objectivec
+ ```objectivec
 - (void) didLoadAd:(STAAbstractAd*)ad;
 - (void) failedLoadAd:(STAAbstractAd*)ad withError:(NSError *)error;
-```
+ ```
 
 3. Load an ad using ``loadAdWithDelegate``:
-```objectivec
+ ```objectivec
 [startAppNativeAd loadAdWithDelegate:self];
-```
+ ```
 
 ###Using Native Ad Preferences
 **STANativeAdPreferences** can be used to customize some of the native ad properties to suit your needs, such as the number of ads to load, the image size of the ad, or whether the image should be pre-cached or not. For a full description of the NativeAdPreferences object, please refer to [NativeAdPreferences API](#NativeAdPreferencesAPI).

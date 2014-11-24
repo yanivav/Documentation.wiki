@@ -378,8 +378,8 @@ Example: load 4 native ads with 100x100 icons, send lat/lon and register for cal
     pref.autoBitmapDownload = YES;    // When set to NO no images will be downloaded by the SDK
 	
     // You can pass longitude/latitude if available 
-	pref.userLocation.latitude = 32.00;
-    pref.userLocation.longitude = 3.00;
+	pref.userLocation.latitude = 31.776719;
+    pref.userLocation.longitude = 35.234508;
 	
     [startAppNativeAd loadAdWithDelegate:self withAdPreferences:pref];
 }

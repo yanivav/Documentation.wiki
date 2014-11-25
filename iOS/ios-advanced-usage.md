@@ -320,7 +320,7 @@ First, import the StartApp SDK in your view controller and add the following lin
 } 
 ```
 
-In your view controller, initialize STAStartAppAd within the viewDidLoad() method and load the ad with your selected preferences.
+In your view controller, initialize **STAStartAppNativeAd** within the ``viewDidLoad()`` method and load the ad with your selected preferences.
 ```objectivec
 // YourViewController.m 
 
@@ -381,19 +381,19 @@ Example: load 4 native ads with 100x100 icons, send lat/lon and register for cal
 	pref.userLocation.latitude = 31.776719;
     pref.userLocation.longitude = 35.234508;
 	
-    [startAppNativeAd loadAdWithDelegate:self withAdPreferences:pref];
+    [startAppNativeAd loadAdWithDelegate:self withNativeAdPreferences:pref]; 
 }
 ```
 
 ###Using the Native Ad Object
 After initializing and loading your **STAStartAppNativeAd**  object, use the **STANativeAdDetails** object to get details of all returning ads. The STANativeAdDetails object provides access to each ad's details, such as the ad's title, description, image, etc. This object also provides methods for firing an impression once the ad is displayed, and for executing the user's click on the ad. For a full description of the **STAStartAppNativeAd** object, please refer to [NativeAdDetails API](#NativeAdDetailsAPI).
 
-Usage:
+Example: get some details of the 3rd ad.
 ```objectivec
-STANativeAdDetails *adDetails = [startAppNativeAd.adsDetails objectAtIndex:indexPath.row];
-titleLabel.text=[[startAppNativeAd.adsDetails objectAtIndex:indexPath.row] title];
-descriptionLabel.text=[[startAppNativeAd.adsDetails objectAtIndex:indexPath.row] description];
-imageView.image=[[startAppNativeAd.adsDetails objectAtIndex:indexPath.row] imageBitmap];
+STANativeAdDetails *adDetails = [startAppNativeAd.adsDetails objectAtIndex:3];
+titleLabel.text=[[startAppNativeAd.adsDetails objectAtIndex:3] title];
+descriptionLabel.text=[[startAppNativeAd.adsDetails objectAtIndex:3] description];
+imageView.image=[[startAppNativeAd.adsDetails objectAtIndex:3] imageBitmap];
 ```
 
 > **Note:** It is possible to get less ads than you requested. It is also possible that no ad will be returned. In this case you will receive an empty array.

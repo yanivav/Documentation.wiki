@@ -78,7 +78,7 @@ StartApp SDK provides two modes for displaying Splash screens:
 **Splash Screen Mode**     |     **Description**
 -------------------------- | -------------------
 User-Defined Mode (default)    | Using your application's default splash image, with a loading animation
-Template Mode                  | StartApp SDK provides a pre-defined template in which you can place your own creatives, such as application name, logo and loading animation. for more details, please refer to the ["Advanced Manual"](cocos2dx-iOS-Advanced-Usage#CustomizingSplashScreen)
+Template Mode                  | StartApp SDK provides a pre-defined template in which you can place your own creatives, such as application name, logo and loading animation. for more details, contact our Support team.
 
 ####Adding the Splash Screen 
 In your application delegate class (_AppDelegate.cpp_), after initializing the SDK, call the ``showSplashAd`` method:
@@ -94,8 +94,6 @@ bool AppDelegate::applicationDidFinishLaunching()
     return true;
 }
 ```
-
-**If you wish to customize or use a different splash screen, please refer to the [Advanced Usage](cocos2dx-ios-advanced-usage#CustomizingSplashScreen).**
 
 [Back to top](#top)
 

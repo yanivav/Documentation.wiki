@@ -64,7 +64,7 @@ For example, this is a basic example of adding a center-aligned banner to the bo
 // Get the Main relative layout of the entire activity
 RelativeLayout mainLayout = (RelativeLayout)findViewById(R.id.mainLayout);   
 // Define StartApp Banner
-Banner startAppBanner = new Banner(this);
+Banner startAppBanner = new Banner(context);
 RelativeLayout.LayoutParams bannerParameters =
 			new RelativeLayout.LayoutParams(
 						RelativeLayout.LayoutParams.WRAP_CONTENT,
@@ -76,6 +76,42 @@ mainLayout.addView(startAppBanner, bannerParameters);
 ```
 
 [Back to top](#top)
+
+
+<a name="BannerCallbacks" />
+##Adding Banner Callbacks
+If you implemented the banner via the Activity Layout XML, obtain the banner's view (using ``findViewById()``, for example) and pass an implementation of a ``BannerListener`` to its ``setBannerListener()`` method. The ``BannerListener`` must implement the following methods:
+
+```java
+@Override
+public void onReceiveAd(View banner) {
+}
+@Override
+public void onFailedToReceiveAd(View banner) {
+}
+@Override
+public void onClick(View banner) {
+}
+```
+
+If you implemented the banner programmatically, simply pass an implementation of a ``BannerListener`` to the banner's constructor:
+```java
+Banner startAppBanner = new Banner(context, new BannerListener() {
+	@Override
+	public void onReceiveAd(View banner) {
+	}
+	@Override
+	public void onFailedToReceiveAd(View banner) {
+	}
+	@Override
+	public void onClick(View banner) {
+	}
+});
+```
+
+[Back to top](#top)
+
+
 
 <a name="SelectInterstitial" />
 ##Selecting Interstitial Ad Type

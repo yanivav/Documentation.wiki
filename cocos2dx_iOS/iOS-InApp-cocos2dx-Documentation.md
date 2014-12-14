@@ -19,7 +19,7 @@ After this simple integration process, StartApp In-App Ads enables you to reap t
 In order to add StartApp SDK to your application please follow the following steps:
 
 **1.** Unzip the SDK files to a temporary folder  
-**2.** Drag and drop StartApp framework, StartApp bundle, StartApp_Cocos2DX_x_x_x.a and StartAppPlugin.h to your project  
+**2.** Drag and drop _StartApp framework_, _StartApp bundle_, _StartApp_Cocos2DX_x_x_x.a_ and _StartAppPlugin.h_ to your project  
 
 [Back to top](#top)
 
@@ -44,7 +44,7 @@ In order to add StartApp SDK to your application please follow the following ste
 
 <a name="step3" />
 ##Step 3, Initialization
-In your application delegate class (_AppDelegate.cpp_), include the StartApp SDK and add the following line to your application's ``didFinishLaunchingWithOptions`` function:
+In your application delegate class (_AppDelegate.cpp_), include the StartApp SDK and add the following lines to your application's ``didFinishLaunchingWithOptions`` function:
 
 ```cpp
 // AppDelegate.cpp
@@ -104,7 +104,7 @@ bool AppDelegate::applicationDidFinishLaunching()
 ##Showing Interstitial Ads
 ######You can choose to show the interstitial ad in several locations within your application. This could be between stages, while waiting for an action, when pressing a button and more.
 
-First, import the StartApp SDK in your view controller and add the following lines to the header file for each view in which you would like to show an ad
+First, import the StartApp SDK in your view controller and add the following lines to the cpp file for each view in which you would like to show an ad
 ```cpp
 // HelloWorldScene.cpp
 
@@ -158,7 +158,8 @@ First, include _StartAppPlugin.h_ in the header file of your view controller
 
 Then, call ``loadBanner`` in the view controller where you want the banner to be displayed.
 ```cpp
-startAppBridge->loadBanner(startappiOS::STAAdOrigin_Bottom, startappiOS::STA_AutoAdSize);
+startAppBridge->loadBanner(startappiOS::STAAdOrigin_Bottom, 
+						   startappiOS::STA_AutoAdSize);
 ```
 
 <a name="PositioningTheBanner" />

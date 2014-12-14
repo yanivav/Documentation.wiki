@@ -166,13 +166,11 @@ startAppBridge->loadBanner(startappiOS::STAAdOrigin_Bottom,
 ####Positioning the banner
 The origin of the banner is determined by the first parameter which can receive one of the following values
 
-Value | Position | Behavior
+Value | Position | Behaviour
 --- | --- | ---
 `STAAdOrigin_Top` | Auto Top | The banner will be centered and pinned to the top of the view. In case the view is a root view controller, the banner will be located under the status bar, if exists.
 `STAAdOrigin_Bottom` | Auto Bottom | The banner will be centered and pinned to the bottom of the view.
 
-> **NOTE** <br></br>
-> If you wish to use a fixed origin or size for the banner, please refer to the ["Advanced Manual"](cocos2dx-ios-advanced-usage)
 
 [Back to top](#top)
 
@@ -186,17 +184,5 @@ On the "Advertising Identifier" section: <br></br>
 **3** Opt-in the confirmation checkbox under "Limit Ad tracking setting in iOS"  <br></br>
 
 [[/iOS/images/idfa.jpg]]
-
-[Back to top](#top)
-
-<a name="SampleProject" />
-##Sample Project
-StartApp provides a sample integration project available on [GitHub](https://github.com/StartApp-SDK/StartApp-InApp-iOS-Example-App)
-
-[Back to top](#top)	 
-
-<a name="AdvancedUsage" />
-##Advanced Usage
-For advanced usage, please read our ["Advanced Manual"](cocos2dx-ios-advanced-usage)
 
 [Back to top](#top)

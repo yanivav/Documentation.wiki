@@ -12,7 +12,10 @@
 
 [**Showing Interstitial Ads**](Android-InApp-Unity-Documentation#step6)
 
+[**Showing a Splash Ad**](Android-InApp-Unity-Documentation#step7)
+
 [**Advanced Usage**](unity-android-advanced-usage)<br></br>
   [Customizing your Banner](unity-android-advanced-usage#banner-type)<br></br> 
   [Adding Callback when Ad has loaded](unity-android-advanced-usage#load-callback)<br></br> 
   [Adding a callback when Ad has been displayed or clicked](unity-android-advanced-usage#close-callback)<br></br> 
+  [Customizing the Splash Screen](unity-android-advanced-usage#CustomizingSplashScreen)<br></br> 

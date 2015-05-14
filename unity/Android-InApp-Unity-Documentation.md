@@ -1,6 +1,6 @@
 <a name="top" />
 
-**Latest version: 2.4.9**
+**Latest version: 3.0.1**
 
 <img src="./unity/images/unity-android-intro.png" width="640px" /><br></br>
 
@@ -41,6 +41,10 @@ Update the _manifest.xml_ (in the _Android_ folders) as follow:
           android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" 
           android:hardwareAccelerated="true"
           android:configChanges="orientation|keyboardHidden|screenSize" />
+		  
+<activity android:name="com.startapp.android.publish.FullScreenActivity"
+          android:configChanges="orientation|keyboardHidden|screenSize"
+          android:theme="@android:style/Theme" />
 ```
 
 **2.** Make sure the meta-data parameter named `unityplayer.ForwardNativeEventsToDalvik` is set to `true`:
@@ -56,15 +60,16 @@ Update the _manifest.xml_ (in the _Android_ folders) as follow:
 ##Step 3, Updating your StartApp data file
 Update the _StartAppData.txt_ (in the Assets/Resources folders) as follows:
 
-**1.** Add your StartApp Developer ID after ``developerId=`` <br></br>
+**1.** Add your StartApp Account ID after ``developerId=`` <br></br>
 **2.** Add your StartApp Application ID after ``applicationId=`` <br></br>
 
-You can find your Developer and Application IDs in the [developers’ portal](http://developers.startapp.com).<br></br>
-After logging in, your developer ID will be at the top right-hand corner of the page:
-<img src="./Android/images/android-devId.png" />
+You can find your Account and Application IDs in the [developers’ portal](http://developers.startapp.com).<br></br>
+After logging in, your account ID will be displayed at the top right-hand corner of the page:
+<img src="./Android/images/accountId.png" />
 
-To find your application ID, click on the <img src="./Android/images/dash2.jpg" align="middle"/> at the top of the main screen and then choose the relevant ID from your app list:<br></br>
-<img src="./Android/images/android-appId.png" width="350px" />
+To find your application ID, click on the "Apps and Sites" tab on the left pane and choose the relevant ID from your app list:<br></br>
+<img src="./Android/images/android-appId.png" />
+
 
 [Back to top](#top)
 
@@ -148,6 +153,25 @@ StartAppWrapper.loadAd();
 ```
 
 [Back to top](#top)
+
+<a name="step7" />
+##Showing a Splash Ad (recommended)
+A Splash Ad is a full-page ad that is displayed immediately after the application is launched.
+A Splash Ad first displays a full page splash screen that you define (as described below) followed by a full page ad. 
+
+> **StartApp Splash Ad is a top performing ad unit, presenting the industry's highest CPM's**
+> **supported for Unity v4.2 and above
+
+####Adding the Splash Screen 
+In the ```Start``` method of your script, call the following static function:
+```csharp
+StartAppWrapper.showSplash();
+```
+
+**If you wish to customize the splash screen, please refer to the [Advanced Usage](unity-android-advanced-usage#CustomizingSplashScreen).**
+
+[Back to top](#top)
+
 
 
 <a name="AdvancedUsage" />

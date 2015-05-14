@@ -1,6 +1,6 @@
 <a name="top" />
 
-**Last SDK Version: 2.3.3**
+**Last SDK Version: 2.4.2**
 
 **For Swift documentation, please [click here](https://github.com/StartApp-SDK/Documentation/wiki/iOS-Swift-InApp-Documentation).**
 
@@ -43,6 +43,7 @@ After this simple integration process, StartApp In-App Ads enables you to reap t
 <br></br><img src="./iOS/images/V.png" width="12px" /> _StoreKit.framework_ 
 <br></br><img src="./iOS/images/V.png" width="12px" /> _AdSupport.framework_ 
 <br></br><img src="./iOS/images/V.png" width="12px" /> _QuartzCore.framework_ 
+<br></br><img src="./iOS/images/V.png" width="12px" /> _libz.dylib_ 
 <br></br><br></br>[[/iOS/images/frameworks.png]]
 
 [Back to top](#top)
@@ -60,26 +61,29 @@ In your application delegate class (_AppDelegate.m_), import the StartApp SDK an
 {
     // initialize the SDK with your appID and devID
     STAStartAppSDK* sdk = [STAStartAppSDK sharedInstance];
+    sdk.devID = @"your account id";
     sdk.appID = @"your app Id";
-    sdk.devID = @"your developer id";
 
     return YES;
 }
 ```
 
-Replace __"Your Developer Id"__ and  __"Your App ID"__ with your own values provided in the [developers’ portal](http://developers.startapp.com).<br></br>
-After logging in, your developer ID will be at the top right-hand corner of the page:
-<img src="./iOS/images/android-devId.png" />
+Replace __"your account id"__ and  __"your app id"__ with your own values provided in the [developers’ portal](http://developers.startapp.com).<br></br>
+After logging in, your account ID will be displayed at the top right-hand corner of the page:
+<img src="./Android/images/accountId.png" />
 
-To find your application ID, click on the <img src="./iOS/images/dash2.jpg" align="middle"/> at the top of the main screen and then choose the relevant ID from your app list:<br></br>
-<img src="./iOS/images/android-appId.png" width="350px" />
+To find your application ID, click on the "Apps and Sites" tab on the left pane and choose the relevant ID from your app list:<br></br>
+<img src="./iOS/images/ios-appId.png" />
+
 
 [Back to top](#top)
 
 <a name="splash-ads" />
-##Showing the Splash Ad
+##Showing Splash Ad (recommended)
 A Splash Ad is a full-page ad that is displayed immediately after the application is launched.
-A Splash Ad first displays a full page splash screen that you define (as described below) followed by a full page ad.   
+A Splash Ad first displays a full page splash screen that you define (as described below) followed by a full page ad. 
+
+> **StartApp Splash Ad is a top performing ad unit, presenting the industry's highest CPM's**
 
 StartApp SDK provides two modes for displaying Splash screens:
 
@@ -112,52 +116,21 @@ In your application delegate class (_AppDelegate.m_), after initializing the SDK
 
 [Back to top](#top)
 
-
-
 <a name="step4" />
 ##Showing Interstitial Ads
 ######You can choose to show the interstitial ad in several locations within your application. This could be between stages, while waiting for an action, when pressing a button and more.
 
-First, import the StartApp SDK in your view controller and add the following lines to the header file for each view in which you would like to show an ad
+Import the StartApp SDK in your view controller and call showAd where you want to show the ad
 ```objectivec
-// YourViewController.h
- 
+// YourViewController.m
 #import <StartApp/StartApp.h>
- 
-@interface YourViewController : UIViewController 
-{
-    STAStartAppAd* startAppAd;    // ADD THIS LINE
-} 
+
+[STAStartAppAdBasic showAd];
 ```
 
-In your view controller init **STAStartAppAd** within the ``viewDidLoad()`` method and load it within the ``viewDidAppear()`` method. Remember to release **STAStatAppAd** object in your ``dealloc()`` method in case you're not using ARC in your project.
-```objectivec
-// YourViewController.m 
+> **NOTE**<br></br>
+> If you need to gain more control over your interstitial ad like using callbacks or multiple ads with different properties, you should implement it as an object. For more info please refer to the [Advanced Usage](ios-advanced-usage#UsingInterstitialObjects)
 
-- (void)viewDidLoad {
-    [super viewDidLoad];
-    startAppAd = [[STAStartAppAd alloc] init];
-}
-
-- (void) viewDidAppear:(BOOL)animated {
-    [super viewDidAppear:animated];
-    [startAppAd loadAd];  // Add this line
-}
-
-- (void) dealloc {
-    // Don't release startAppAd if you are using ARC in your project
-    [startAppAd release];  // Add this line
-    [super dealloc];
-} 
-```
-
-Finally, add the following lines where you want to show the ad
-```objectivec
-[startAppAd showAd];
-```
-
-> **IMPORTANT**<br></br>
->Loading an ad might take a few seconds so it's important to show the ad as late as you can. In case you call ``showAd()`` while the ad hasn't been successfully loaded yet, nothing will be displayed.  For example, if you'd like to show an ad after completing a game's level, the best practice would be to show the ad upon completing the level (for example in your ``viewDidDisappear()`` function). On the other hand, loading and showing the ad together at the beginning of the next level might result with a failure – as the ad might not have enough time to load.
 
 [Back to top](#top)
 

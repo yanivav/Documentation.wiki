@@ -160,7 +160,7 @@ A Splash Ad is a full-page ad that is displayed immediately after the applicatio
 A Splash Ad first displays a full page splash screen that you define (as described below) followed by a full page ad. 
 
 > **StartApp Splash Ad is a top performing ad unit, presenting the industry's highest CPM's**  
-> **supported for Unity v4.2 and above  
+> **supported for Unity v4.2 and above**    
 
 ####Adding the Splash Screen 
 In the ``Start()`` method of your script, call the following static function:

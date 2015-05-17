@@ -110,8 +110,6 @@ StartAppWrapper.showSplash(new StartAppWrapper.SplashConfig()
 );
 ```
 > **NOTE:** for optimal appearance of your Splash screen on all device densities, provide a logo of 360x360px and place it in the Resources folder of your project. 
-
-> <img src="./Android/images/drawable.png" /><br></br>
 > If you do not provide a logo, then StartApp In-App uses the default application icon (as declared in the Manifest) and stretches it to 360x360px.
 
 [Back to top](#top)

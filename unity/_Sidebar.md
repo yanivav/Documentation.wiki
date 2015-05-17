@@ -8,7 +8,7 @@
 
 [**Showing a Splash Ad**](Android-InApp-Unity-Documentation#splash)
 
-[**Return Ads**](Android-InApp-Documentation#return)
+[**Showing Return Ads**](Android-InApp-Unity-Documentation#return)
 
 [**Showing Exit Ads**](Android-InApp-Unity-Documentation#exit)
 

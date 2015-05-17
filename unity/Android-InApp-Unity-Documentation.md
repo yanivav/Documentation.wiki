@@ -73,6 +73,14 @@ To find your application ID, click on the "Apps and Sites" tab on the left pane 
 
 [Back to top](#top)
 
+<a name="return-ads" />
+##Return Ads
+The **Return Ad** is a new ad unit which is displayed once the user returns to your application after a certain period of time.  To minimize the intrusiveness, short time periods are ignored. For example, the Return Ad won't be displayed if the user leaves your application to take a short phone call before returning). 
+
+Return ads are enabled and activated by default. If you want to disable this feature, simply add ``returnAds=false`` as a new line to your StartApp data file (see "Step 3" above). 
+
+[Back to top](#top)
+
 
 <br></br>
 <a name="step4" />

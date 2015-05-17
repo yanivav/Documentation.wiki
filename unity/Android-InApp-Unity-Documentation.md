@@ -70,10 +70,28 @@ After logging in, your account ID will be displayed at the top right-hand corner
 To find your application ID, click on the "Apps and Sites" tab on the left pane and choose the relevant ID from your app list:<br></br>
 <img src="./Android/images/android-appId.png" />
 
+[Back to top](#top)
+
+<a name="splash" />
+##Showing a Splash Ad (recommended)
+A Splash Ad is a full-page ad that is displayed immediately after the application is launched.
+A Splash Ad first displays a full page splash screen that you define (as described below) followed by a full page ad. 
+
+> **StartApp Splash Ad is a top performing ad unit, presenting the industry's highest CPM's**  
+> **supported for Unity v4.2 and above**    
+
+####Adding the Splash Screen 
+In the ``Start()`` method of your script, call the following static function:
+```csharp
+StartAppWrapper.showSplash();
+```
+
+**If you wish to customize the splash screen, please refer to the [Advanced Usage](unity-android-advanced-usage#CustomizingSplashScreen).**
 
 [Back to top](#top)
 
-<a name="return-ads" />
+
+<a name="return" />
 ##Return Ads
 The **Return Ad** is a new ad unit which is displayed once the user returns to your application after a certain period of time.  To minimize the intrusiveness, short time periods are ignored. For example, the Return Ad won't be displayed if the user leaves your application to take a short phone call before returning). 
 
@@ -83,7 +101,7 @@ Return ads are enabled and activated by default. If you want to disable this fea
 
 
 <br></br>
-<a name="step4" />
+<a name="exit" />
 ##Adding an exit ad to your project
 
 Use the *StartAppBackPlugin* in components where you would like the user to press 'back' to exit the application. The plugin will show an ad and then exit the application.
@@ -95,46 +113,13 @@ Use the *StartAppBackPlugin* in components where you would like the user to pres
 
 [Back to top](#top)
 
-
-<br></br>
-<a name="step5" />
-##Showing Banners
-To add a banner to your application add the following code in the appropriate place:
-
-**1.** Import the SDK namespace
-```csharp
-using StartApp;
-```
-
-**2.** Display the banner
-```csharp
-void Start () {
-     #if UNITY_ANDROID
-     StartAppWrapper.addBanner( 
-           StartAppWrapper.BannerType.AUTOMATIC,
-	       StartAppWrapper.BannerPosition.BOTTOM);
-     #endif
-}
-```
-**Parameters**
-
-**BannerPosition** - position of the banner. Can receive one of the following:
-<br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> StartAppWrapper.BannerPosition.BOTTOM
-<br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> StartAppWrapper.BannerPosition.TOP
-
-For advanced usage, such as showing a specific banner type or hiding the banner, please refer to the [Advanced Usage](unity-android-advanced-usage#banners).
-
-[Back to top](#top)
-
-
-<br></br>
-<a name="step6" />
+<a name="interstitial" />
 ##Showing Interstitial Ads
 
 You can choose to show the interstitial ad in several locations within your application.
 This could be upon entering (onCreate), between stages, while waiting for an action and more.
 
-We do, however, recommend showing the ad upon exiting the application by using the ‘Back’ button or the ‘Home’ button, as explained in step 4 above.
+We do, however, recommend showing the ad upon exiting the application by using the ‘Back’ button or the ‘Home’ button, as explained in the previous section.
 
 Add the following code to the appropriate place or places within your activities in which you would like to show the ad:
 
@@ -162,24 +147,34 @@ StartAppWrapper.loadAd();
 
 [Back to top](#top)
 
-<a name="step7" />
-##Showing a Splash Ad (recommended)
-A Splash Ad is a full-page ad that is displayed immediately after the application is launched.
-A Splash Ad first displays a full page splash screen that you define (as described below) followed by a full page ad. 
+<a name="banners" />
+##Showing Banners
+To add a banner to your application add the following code in the appropriate place:
 
-> **StartApp Splash Ad is a top performing ad unit, presenting the industry's highest CPM's**  
-> **supported for Unity v4.2 and above**    
-
-####Adding the Splash Screen 
-In the ``Start()`` method of your script, call the following static function:
+**1.** Import the SDK namespace
 ```csharp
-StartAppWrapper.showSplash();
+using StartApp;
 ```
 
-**If you wish to customize the splash screen, please refer to the [Advanced Usage](unity-android-advanced-usage#CustomizingSplashScreen).**
+**2.** Display the banner
+```csharp
+void Start () {
+     #if UNITY_ANDROID
+     StartAppWrapper.addBanner( 
+           StartAppWrapper.BannerType.AUTOMATIC,
+	       StartAppWrapper.BannerPosition.BOTTOM);
+     #endif
+}
+```
+**Parameters**
+
+**BannerPosition** - position of the banner. Can receive one of the following:
+<br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> StartAppWrapper.BannerPosition.BOTTOM
+<br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> StartAppWrapper.BannerPosition.TOP
+
+For advanced usage, such as showing a specific banner type or hiding the banner, please refer to the [Advanced Usage](unity-android-advanced-usage#banners).
 
 [Back to top](#top)
-
 
 
 <a name="AdvancedUsage" />

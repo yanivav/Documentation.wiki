@@ -56,7 +56,7 @@ StartAppWrapper.removeBanner(StartAppWrapper.BannerPosition.BOTTOM);
 #endif
 ```
 
-In order to show the banner again, simply use the addBanner() method as described in ["Showing Banners"](Android-InApp-Unity-Documentation#step5).
+In order to show the banner again, simply use the addBanner() method as described in ["Showing Banners"](Android-InApp-Unity-Documentation#banners).
 
 [Back to top](#top)
 

@@ -6,13 +6,15 @@
 
 [**Step 3, Updating your StartApp data file**](Android-InApp-Unity-Documentation#step3)
 
-[**Showing Exit Ads**](Android-InApp-Unity-Documentation#step4)
+[**Showing a Splash Ad**](Android-InApp-Unity-Documentation#splash)
 
-[**Showing Banners**](Android-InApp-Unity-Documentation#step5)
+[**Return Ads**](Android-InApp-Documentation#return)
 
-[**Showing Interstitial Ads**](Android-InApp-Unity-Documentation#step6)
+[**Showing Exit Ads**](Android-InApp-Unity-Documentation#exit)
 
-[**Showing a Splash Ad**](Android-InApp-Unity-Documentation#step7)
+[**Showing Interstitial Ads**](Android-InApp-Unity-Documentation#interstitial)
+
+[**Showing Banners**](Android-InApp-Unity-Documentation#banners)
 
 [**Advanced Usage**](unity-android-advanced-usage)<br></br>
   [Customizing your Banner](unity-android-advanced-usage#banner-type)<br></br> 

@@ -104,8 +104,8 @@ Apply the following parameters:
 ```csharp
 StartAppWrapper.showSplash(new StartAppWrapper.SplashConfig()
 				.setTheme(StartAppWrapper.SplashConfig.Theme.OCEAN)
-				.setAppName(“Your Application Name”)
-				.setLogo(“Your logo”)
+				.setAppName("Your Application Name")
+				.setLogo("Your logo")
 				.setOrientation(StartAppWrapper.SplashConfig.Orientation.LANDSCAPE)
 );
 ```

@@ -89,12 +89,14 @@ public void adClicked(){
 
 <a name="CustomizingSplashScreen" />
 ##Customizing the Splash Screen
-StartApp In-Ad provides two modes for displaying splash screens - Template and User-defined. The template splash screen is a pre-defined template in which you can place your own creatives, such as application name, logo and loading animation, as described below. If you want to use your own splash screen, you can provide it as a layout, using the user-defined mode.
+StartApp In-Ad provides a few pre-defined templates of splash screens in which you can place your own creatives, such as application name, logo and loading animation, as described below.
 
-####Customizing the Template Splash Screen
+####Customizing the Splash Screen
 In the ``Start()`` method of your script, call the following static function:
 ```csharp
+#if UNITY_ANDROID
 StartAppWrapper.showSplash(splashConfig);
+#endif
 ```
 
 Apply the following parameters:
@@ -102,12 +104,14 @@ Apply the following parameters:
 
 **Example:** the following is an example of a custom template with an OCEAN theme, modified application name, logo and landscape orientation:
 ```csharp
+#if UNITY_ANDROID
 StartAppWrapper.showSplash(new StartAppWrapper.SplashConfig()
 				.setTheme(StartAppWrapper.SplashConfig.Theme.OCEAN)
 				.setAppName("Your Application Name")
 				.setLogo("Your logo")
-				.setOrientation(StartAppWrapper.SplashConfig.Orientation.LANDSCAPE)
+				.setOrientation(StartAppWrapper.SplashConfig.Orientation.LANDSCAPE)				
 );
+#endif
 ```
 > **NOTE:** for optimal appearance of your Splash screen on all device densities, provide a logo of 360x360px and place it in the Resources folder of your project. 
 > If you do not provide a logo, then StartApp In-App uses the default application icon (as declared in the Manifest) and stretches it to 360x360px.
@@ -121,8 +125,8 @@ The following describes the methods that you can use for customizing the Splash 
 ####► Set the Splash screen mode
 > **```public SplashConfig setTheme(StartAppWrapper.SplashConfig.Theme theme)```**
 
-Sets the Splash theme to Template mode or User-defined mode. 
-Use one of the first five options below to specify a design theme for the Template mode. The last option sets the mode to User-Defined. You may refer to [Customizing the Splash Screen](CustomizingSplashScreen) for more information about Splash screen modes.
+Sets the Splash theme.
+Use one of the options below to select a design theme for your splash screen.  
 
 **Parameters**<br></br>
 *SplashConfig.Theme.DEEP_BLUE* (default)<br></br>

@@ -34,17 +34,16 @@ Update the _manifest.xml_ (in the _Android_ folders) as follow:
 
 ```xml
 <activity android:name="com.startapp.android.publish.list3d.List3DActivity"
-          android:hardwareAccelerated="true"
-          android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
-
-<activity android:name="com.startapp.android.publish.AppWallActivity" 
-          android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" 
-          android:hardwareAccelerated="true"
-          android:configChanges="orientation|keyboardHidden|screenSize" />
-		  
+		  android:hardwareAccelerated="true"
+		  android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+<activity android:name="com.startapp.android.publish.OverlayActivity"
+		  android:theme="@android:style/Theme.Translucent"
+		  android:hardwareAccelerated="true"
+		  android:configChanges="orientation|keyboardHidden|screenSize" />
 <activity android:name="com.startapp.android.publish.FullScreenActivity"
-          android:configChanges="orientation|keyboardHidden|screenSize"
-          android:theme="@android:style/Theme" />
+		  android:configChanges="orientation|keyboardHidden|screenSize"
+		  android:hardwareAccelerated="true"
+		  android:theme="@android:style/Theme" />
 ```
 
 **2.** Make sure the meta-data parameter named `unityplayer.ForwardNativeEventsToDalvik` is set to `true`:
@@ -81,9 +80,18 @@ A Splash Ad first displays a full page splash screen that you define (as describ
 > **supported for Unity v4.2 and above**    
 
 ####Adding the Splash Screen 
-In the ``Start()`` method of your script, call the following static function:
+First, import the sdk namespace
 ```csharp
+using StartApp;
+```
+
+Then, in the ``Start()`` method of your script, call the following static function:
+```csharp
+void Start () {
+#if UNITY_ANDROID
 StartAppWrapper.showSplash();
+#endif
+}
 ```
 
 **If you wish to customize the splash screen, please refer to the [Advanced Usage](unity-android-advanced-usage#CustomizingSplashScreen).**
@@ -93,7 +101,7 @@ StartAppWrapper.showSplash();
 
 <a name="return" />
 ##Showing Return Ads
-The **Return Ad** is a new ad unit which is displayed once the user returns to your application after a certain period of time.  To minimize the intrusiveness, short time periods are ignored. For example, the Return Ad won't be displayed if the user leaves your application to take a short phone call before returning). 
+The **Return Ad** is a new ad unit which is displayed once the user returns to your application after a certain period of time.  To minimize the intrusiveness, short time periods are ignored. For example, the Return Ad won't be displayed if the user leaves your application to take a short phone call before returning. 
 
 Return ads are enabled and activated by default. If you want to disable this feature, simply add the following line to your StartApp data file (see "Step 3" above). 
 ```csharp
@@ -120,9 +128,9 @@ Use the *StartAppBackPlugin* in components where you would like the user to pres
 ##Showing Interstitial Ads
 
 You can choose to show the interstitial ad in several locations within your application.
-This could be upon entering (onCreate), between stages, while waiting for an action and more.
+This could be upon entering (``Start()``), between stages, while waiting for an action and more.
 
-We do, however, recommend showing the ad upon exiting the application by using the ‘Back’ button or the ‘Home’ button, as explained in the previous section.
+We do, however, recommend showing the ad upon exiting the application by using the ‘Back’ button, as explained in the previous section.
 
 Add the following code to the appropriate place or places within your activities in which you would like to show the ad:
 

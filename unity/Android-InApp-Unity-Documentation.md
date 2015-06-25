@@ -59,7 +59,7 @@ Update the _manifest.xml_ (in the _Android_ folders) as follow:
 ##Step 3, Updating your StartApp data file
 Update the _StartAppData.txt_ (in the Assets/Resources folders) as follows:
 
-**1.** Add your StartApp Account ID after ``developerId=`` <br></br>
+**1.** Add your StartApp Account ID after ``accountId=`` <br></br>
 **2.** Add your StartApp Application ID after ``applicationId=`` <br></br>
 
 You can find your Account and Application IDs in the [developers’ portal](http://developers.startapp.com).<br></br>

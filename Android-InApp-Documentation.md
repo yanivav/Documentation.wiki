@@ -102,7 +102,7 @@ Add the following View inside your Activity layout XML:
 
 <a name="step6" />
 ##Showing Interstitial Ads
-Interstitial Ads are displayed before or after a certain content page or action, such as upon entering a stage, between stages, while waiting for an action, upon exiting the application and more. 
+Interstitial Ads are full screen ads (either static, animation, or video) that are displayed before or after a certain content page or action, such as upon entering a stage, between stages, while waiting for an action, upon exiting the application and more. Interstitial Ads are orientation-sensitive and will be displayed automatically as per the application orientation. 
 
 ####Initializing the StartApp Ad Object
 **1.** In your Activity, create a member variable, as follows:

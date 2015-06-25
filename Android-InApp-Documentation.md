@@ -174,7 +174,7 @@ Implement the following listener in order to get a callback when the user comple
 startAppAd.setVideoListener(new VideoListener() {
      @Override
      public void onVideoCompleted() {
-          // Grand user with the reward
+          // Grant user with the reward
      }
 });
 ```

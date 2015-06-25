@@ -20,7 +20,7 @@ Copy the StartAppInApp-x.x.x.jar file from the SDK zip to the “libs” directo
 ##Step 2, Updating Your AndroidManifest.xml File
 > **IMPORTANT:** This is a mandatory step
 
-#####Permissions
+####Permissions
 Under the main \<manifest\> element, add the following permissions:
 
 Mandatory Permissions:
@@ -36,7 +36,7 @@ Optional Permissions (allow StartApp to show higher eCPM Geo-targeted ads):
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 ```
 
-#####Activities
+####Activities
 Under the \<application\> element, add the following activities:
 ```xml
 <activity android:name="com.startapp.android.publish.list3d.List3DActivity"

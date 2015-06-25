@@ -21,7 +21,7 @@ Copy the StartAppInApp-x.x.x.jar file from the SDK zip to the “libs” directo
 > **IMPORTANT:** This is a mandatory step
 
 ####Permissions
-Under the main \<manifest\> element, add the following permissions:
+Under the main \<manifest\> element, add the following permissions.
 
 Mandatory Permissions:
 ```xml

@@ -51,6 +51,12 @@ Update the _manifest.xml_ (in the _Android_ folders) as follow:
 <meta-data android:name="unityplayer.ForwardNativeEventsToDalvik" android:value="true" />
 ```
 
+**3.** Optional - add the following permissions (allow StartApp to show higher eCPM Geo-targeted ads):
+```xml
+<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+<uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+```
+
 [Back to top](#top)
 
 

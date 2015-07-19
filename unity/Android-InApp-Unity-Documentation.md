@@ -168,6 +168,7 @@ Rewarded Ads are interstitial video ads that provide a reward to the user in exc
 In order to show a Rewarded Ad, follow the following steps:  
 **1.** Inside your ``Start()`` method, declare a video listener and load the rewarded video ad:
 ```csharp
+#if UNITY_ANDROID
 videoListener = new VideoListenerImplementation ();
 StartAppWrapper.setVideoListener (videoListener);
 StartAppWrapper.loadAd(StartAppWrapper.AdMode.REWARDED_VIDEO);
@@ -176,13 +177,23 @@ StartAppWrapper.loadAd(StartAppWrapper.AdMode.REWARDED_VIDEO);
 **2.** 
 Implement the ``videoListener`` in order to get a callback when the user completes watching the video and is eligible for getting the reward:  
 ```csharp
+#if UNITY_ANDROID
 public class VideoListenerImplementation : StartAppWrapper.VideoListener {
    public void onVideoCompleted() {
       // Grant user with the reward
-  }
+   }
 }
+#endif
 ```
 
+**3.** Show the ad
+```csharp
+#if UNITY_ANDROID
+StartAppWrapper.showAd();
+StartAppWrapper.loadAd();
+#endif
+```
+ 
 > **IMPORTANT:** Loading an ad might take a few seconds especially in the case of a video, so it's important not to show the ad immediately after loading it. In case you call showAd() while the ad hasn't been successfully loaded yet, nothing will be displayed. It is recommended to use the "onReceiveAd" callback which is triggered when an ad was loaded and ready to use (see [Adding a Callback when an Interstitial Ad is loaded](https://github.com/StartApp-SDK/Documentation/wiki/unity-android-advanced-usage#load-callback)).
 
 [Back to top](#top)

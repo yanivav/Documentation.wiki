@@ -177,7 +177,7 @@ StartAppWrapper.loadAd(StartAppWrapper.AdMode.REWARDED_VIDEO);
 Implement the ``videoListener`` in order to get a callback when the user completes watching the video and is eligible for getting the reward:  
 ```csharp
 public class VideoListenerImplementation : StartAppWrapper.VideoListener {
-public void onVideoCompleted() {
+   public void onVideoCompleted() {
       // Grant user with the reward
   }
 }

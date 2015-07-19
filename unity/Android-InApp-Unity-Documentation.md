@@ -190,7 +190,7 @@ public class VideoListenerImplementation : StartAppWrapper.VideoListener {
 ```csharp
 #if UNITY_ANDROID
 StartAppWrapper.showAd();
-StartAppWrapper.loadAd();
+StartAppWrapper.loadAd(StartAppWrapper.AdMode.REWARDED_VIDEO);
 #endif
 ```
  

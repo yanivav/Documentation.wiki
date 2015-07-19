@@ -19,7 +19,7 @@ In order to add StartApp SDK to your application please follow the following ste
 
 <img src="./unity/images/unity-android-import-package.png" />
 
-**3.** Import all the package's items by pressing "All" and then "Import". If you already have an AndroidManifest.xml file, uncheck it before pressing "Import". 
+**3.** Import all the package's items by pressing "All" and then "Import".   
 <img src="./unity/images/unity-android-import-all.png" />
 
 [Back to top](#top)

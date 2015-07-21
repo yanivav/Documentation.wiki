@@ -91,7 +91,7 @@ First, import the sdk namespace
 using StartApp;
 ```
 
-Then, in the ``OnGUI()`` method of your script, call the following static function:
+Then, in the ``Start()`` method of your script, call the following static function:
 ```csharp
 void Start () {
 #if UNITY_ANDROID

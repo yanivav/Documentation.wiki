@@ -98,9 +98,9 @@ First, import the sdk namespace
 using StartApp;
 ```
 
-Then, in the ``Start()`` method of your script, call the following static function:
+Then, in the ``OnGUI()`` method of your script, call the following static function:
 ```csharp
-void Start () {
+void OnGUI () {
 #if UNITY_ANDROID
 StartAppWrapper.showSplash();
 #endif

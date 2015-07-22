@@ -52,9 +52,11 @@ Update the _manifest.xml_ (in the _Android_ folders) as follow:
 ```
 
 **3.** Add the following mandatory permissions
+```xml
 <uses-permission android:name="android.permission.INTERNET"/>
 <uses-permission android:name="android.permission.ACCESS_WIFI_STATE"/>
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+```
 
 **4.** Optional - add the following permissions (allow StartApp to show higher eCPM Geo-targeted ads):
 ```xml

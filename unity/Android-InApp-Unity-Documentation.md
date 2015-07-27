@@ -75,7 +75,7 @@ Update the _StartAppData.txt_ (in the Assets/Resources folders) as follows:
 **1.** Add your StartApp Account ID after ``accountId=`` <br></br>
 **2.** Add your StartApp Application ID after ``applicationId=`` <br></br>
 
-You can find your Account and Application IDs in the [developers’ portal](http://developers.startapp.com).<br></br>
+You can find your Account and Application IDs in the [developers’ portal](https://portal.startapp.com/#/signin).<br></br>
 After logging in, your account ID will be displayed at the top right-hand corner of the page:
 <img src="./Android/images/accountId.png" />
 

@@ -1,6 +1,6 @@
 <a name="top" />
 
-**Latest version: 3.0.1**
+**Latest version: 3.1.1**
 
 <img src="./unity/images/unity-android-intro.png" width="640px" /><br></br>
 
@@ -34,16 +34,17 @@ Update the _manifest.xml_ (in the _Android_ folders) as follow:
 
 ```xml
 <activity android:name="com.startapp.android.publish.list3d.List3DActivity"
-		  android:hardwareAccelerated="true"
-		  android:theme="@android:style/Theme.NoTitleBar.Fullscreen"/>
+                                android:hardwareAccelerated="true"
+                                android:theme="@android:style/Theme" />
 <activity android:name="com.startapp.android.publish.OverlayActivity"
-		  android:theme="@android:style/Theme.Translucent"
-		  android:hardwareAccelerated="true"
-		  android:configChanges="orientation|keyboardHidden|screenSize" />
+                                android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen"
+                                android:hardwareAccelerated="true"
+                                android:windowSoftInputMode="stateHidden"
+                                android:configChanges="orientation|keyboardHidden|screenSize" />
 <activity android:name="com.startapp.android.publish.FullScreenActivity"
-		  android:configChanges="orientation|keyboardHidden|screenSize"
-		  android:hardwareAccelerated="true"
-		  android:theme="@android:style/Theme" />
+                                android:hardwareAccelerated="true"
+                                android:theme="@android:style/Theme"
+                                android:configChanges="orientation|keyboardHidden|screenSize" />
 ```
 
 **2.** Make sure the meta-data parameter named `unityplayer.ForwardNativeEventsToDalvik` is set to `true`:

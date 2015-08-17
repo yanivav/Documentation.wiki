@@ -20,7 +20,7 @@ In order to add StartApp SDK for B4A to your application please follow the follo
 <img src="./B4A/images/path_configuration.jpg" />
 
 **3.** Click the "Libs" tab of your project and check the “StartAppInAppB4AWrapper-X.X.XX” lib.
-<img src="./unity/images/libs.jpg" />
+<img src="./B4A/images/libs.png" />
 
 [Back to top](#top)
 
@@ -60,6 +60,8 @@ AddApplicationText(
           android:theme="@android:style/Theme"
           android:configChanges="orientation|keyboardHidden|screenSize" />
 ```  
+
+<img src="./B4A/images/Manifest.png" />
 
 [Back to top](#top)
 

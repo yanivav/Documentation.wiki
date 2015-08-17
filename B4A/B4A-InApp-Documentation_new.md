@@ -19,7 +19,7 @@ In order to add StartApp SDK for B4A to your application please follow the follo
 
 <img src="./B4A/images/path_configuration.jpg" />
 
-**3.** Click the "Libs" tab of your project and check the “StartAppInAppB4AWrapper-X.X.XX” lib.
+**3.** Click the "Libs" tab of your project and check the “StartAppInAppB4AWrapper-X.X.XX” lib.  
 <img src="./B4A/images/Libs.png" />
 
 [Back to top](#top)

@@ -58,7 +58,7 @@ AddApplicationText(
 
 <activity android:name="com.startapp.android.publish.FullScreenActivity"
           android:theme="@android:style/Theme"
-          android:configChanges="orientation|keyboardHidden|screenSize" />
+          android:configChanges="orientation|keyboardHidden|screenSize" /> )
 ```  
 
 <img src="./B4A/images/Manifest.png" />
@@ -70,7 +70,7 @@ AddApplicationText(
 > **IMPORTANT:** 
 > - This is a mandatory step
 
-**1.** add the following line to the ``Sub Globals`` section
+**1.** Add the following line to the ``Sub Globals`` section
 ```vb
 Dim sdk As StartAppSDK
 ```
@@ -85,11 +85,11 @@ Replace __"Your App ID"__ with your own value provided in the [Publishers’ Por
 To find your application ID, click on the "Apps and Sites" tab on the left pane and choose the relevant ID from your app list:<br></br>
 <img src="./Android/images/android-appId.png" />
 
-The last ``True`` parameter enables the ["Return Ads"](#step4) feature as explained in the next section. If you want to disable this feature, simply pass ``False`` instead.
+The last ``True`` parameter enables the ["Return Ads"](#return_ads) feature as explained in the next section. If you want to disable this feature, simply pass ``False`` instead.
 
 [Back to top](#top)
 
-<a name="step4" />
+<a name="return_ads" />
 ##Return Ads
 The **Return Ad** is a new ad unit which is displayed once the user returns to your application after a certain period of time.  To minimize the intrusiveness, short time periods are ignored. For example, the Return Ad won't be displayed if the user leaves your application to take a short phone call before returning). 
 
@@ -108,7 +108,7 @@ A Splash Ad first displays a full page splash screen that you define (as describ
 > **StartApp Splash Ad is a top performing ad unit, presenting the industry's highest CPM's**   
 
 ####Adding the Splash Screen 
-**1.** add the following line to the ``Sub Globals`` section
+**1.** Add the following line to the ``Sub Globals`` section
 ```vb
 Dim startAppSplash As StartAppAd
 ```
@@ -119,7 +119,7 @@ startAppSplash.initialize
 startAppSplash.showSplash(FirstTime)
 ```
 
-**If you wish to customize the splash screen, please refer to the [Advanced Usage](unity-android-advanced-usage#CustomizingSplashScreen).**
+**If you wish to customize the splash screen, please refer to the [Advanced Usage](B4A-android-advanced-usage#CustomizingSplashScreen).**
 
 [Back to top](#top)
 
@@ -128,12 +128,12 @@ startAppSplash.showSplash(FirstTime)
 StartApp Exit ad is displayed when the user leaves your application (usually by pressing the BACK button on the app's main activity).  
 
 ##Adding an exit ad to your project
-**1.** add the following line to the ``Sub Globals`` section
+**1.** Add the following line to the ``Sub Globals`` section
 ```vb
 Dim startAppInterstitial As StartAppAd
 ```
 
-**2.** create the following method inside your main activity
+**2.** Create the following method inside your main activity
 ```vb
 Sub Activity_KeyPress(KeyCode As Int) As Boolean
     If KeyCode = KeyCodes.KEYCODE_BACK Then
@@ -152,12 +152,12 @@ This could be upon entering the app, between stages, when pressing a button, whi
 
 We do, however, recommend showing the ad upon exiting the application by using the ‘Back’ button, as explained in the previous section.
 
-**1.** add the following line to the ``Sub Globals`` section
+**1.** Add the following line to the ``Sub Globals`` section
 ```vb
 Dim startAppInterstitial As StartAppAd
 ```
 
-**2.** update your ``Activity_Resume`` and ``Activity_Pause``
+**2.** Update your ``Activity_Resume`` and ``Activity_Pause``
 ```vb
 Sub Activity_Resume
  startAppInterstitial.onResume
@@ -193,7 +193,7 @@ In order to show a Rewarded Ad, follow the following steps:
 Dim startAppRewardedVideo As StartAppAd
 ```
 
-**1.** under ``Activity_Create(FirstTime As Boolean)``, initialize a video listener and load the rewarded video ad:
+**2.** Under ``Activity_Create(FirstTime As Boolean)``, initialize a video listener and load the rewarded video ad:
 ```vb
 Dim rewardedAd As AdMode
 startAppRewardedVideo.initialize
@@ -201,32 +201,32 @@ startAppRewardedVideo.setVideoListener("VideoListener")
 startAppRewardedVideo.loadAdWithAdMode(rewardedAd.REWARDED_VIDEO)
 ```
 
-**2.** implement the ``VideoListener`` in order to get a callback when the user completes watching the video and is eligible for getting the reward:  
+**3.** Implement the ``VideoListener`` in order to get a callback when the user completes watching the video and is eligible for getting the reward:  
 ```vb
 Sub VideoListener_VideoCompleted
  'Grant user with the reward
 End Sub
 ```
 
-**3.** Show the ad where you want it to be displayed
+**4.** Show the ad where you want it to be displayed
 ```vb
 startAppRewardedVideo.showAd
 ```
  
-> **IMPORTANT:** Loading an ad might take a few seconds especially in the case of a video, so it's important not to show the ad immediately after loading it. In case you call showAd() while the ad hasn't been successfully loaded yet, nothing will be displayed. It is recommended to use the "onReceiveAd" callback which is triggered when an ad was loaded and ready to use (see [Adding a Callback when an Interstitial Ad is loaded](https://github.com/StartApp-SDK/Documentation/wiki/unity-android-advanced-usage#load-callback)).
+> **IMPORTANT:** Loading an ad might take a few seconds especially in the case of a video, so it's important not to show the ad immediately after loading it. In case you call showAd() while the ad hasn't been successfully loaded yet, nothing will be displayed. It is recommended to use the "onReceiveAd" callback which is triggered when an ad was loaded and ready to use (see [Adding a Callback when an Interstitial Ad is loaded](B4A-android-advanced-usage#load-callback)).
 
 [Back to top](#top)
 
 
 <a name="banners" />
 ##Showing Banners
-**1.** add the following line to the ``Sub Globals`` section
+**1.** Add the following line to the ``Sub Globals`` section
 ```vb
 Dim autoBanner As Banner
 Dim bannerPositionToSet As BannerPosition
 ```
 
-**2.** create the banner in the appropriate location, for example under ``Activity_Create(FirstTime As Boolean)``:
+**2.** Create the banner in the appropriate location, for example under ``Activity_Create(FirstTime As Boolean)``
 ```vb
 autoBanner.addBannerWithPosition(bannerPositionToSet.BOTTOM)
 ```
@@ -234,10 +234,11 @@ autoBanner.addBannerWithPosition(bannerPositionToSet.BOTTOM)
 **Parameters**  
 
 **BannerPosition** - position of the banner. Can receive one of the following:  
-<br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerPositionToSet.BOTTOM  
-<br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerPositionToSet.TOP  
 
-For advanced usage, such as showing a specific banner type or hiding the banner, please refer to the [Advanced Usage](unity-android-advanced-usage#banners).  
+<img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerPositionToSet.BOTTOM  
+<img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerPositionToSet.TOP    
+
+For advanced usage, such as showing a specific banner type or hiding the banner, please refer to the [Advanced Usage](B4A-android-advanced-usage#banners).  
 
 [Back to top](#top)
 
@@ -246,12 +247,12 @@ For advanced usage, such as showing a specific banner type or hiding the banner,
 If you know your user's gender or age, StartApp can use it to serve better-targeted ads which can increase your eCPM and revenue significantly.
 
 ####Set Age and Gender
-**1.** add the following line to the ``Sub Globals`` section
+**1.** Add the following line to the ``Sub Globals`` section
 ```vb
 Dim sdkPrefs As SDKAdPreferences
 ```
 
-**2.** under ``Activity_Create(FirstTime As Boolean)``, set the user's age and gender and pass it to the ``initWithSDKPreferences()`` method (which replaces the original ``init()`` method)
+**2.** Under ``Activity_Create(FirstTime As Boolean)``, set the user's age and gender and pass it to the ``initWithSDKPreferences()`` method (which replaces the original ``init()`` method)
 ```vb
 Dim genderToSet As Gender
 sdkPrefs.initialize
@@ -261,7 +262,7 @@ sdk.initWithSDKPreferences("Your App ID", sdkPrefs, True)
 ```
 
 + ``setAge`` can take an integer
-+ ``setGender`` can take one of the following values: genderToSet.FEMALE or genderToSet.MALE
++ ``setGender`` can take one of the following values: *genderToSet.FEMALE* or *genderToSet.MALE*
 
 
 ####Set Location
@@ -280,6 +281,6 @@ startAppInterstitial.loadAdWithAdPreferences(adPrefs)
 
 <a name="AdvancedUsage" />
 ##Advanced Usage
-For advanced usage, please refer to the ["Advanced Usage"](android-advanced-usage)
+For advanced usage, please refer to the ["Advanced Usage"](B4A-android-advanced-usage)
 
 [Back to top](#top)

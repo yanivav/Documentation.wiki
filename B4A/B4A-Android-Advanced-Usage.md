@@ -57,7 +57,7 @@ In order to show the banner again, simply use the ``addBannerWithPosition()`` me
 [Back to top](#top)
 
 <a name="load-callback" />
-##Adding a callback when Ad has been loaded
+##Adding a callback when an Interstitial Ad is loaded
 
 In case you want to get a callback when an ad has been loaded or failed to load, call startAppInterstitial.loadAdWithListener("AdEventListener") and implement the following events:
 ```vb
@@ -71,7 +71,7 @@ End Sub
 ```
 
 <a name="show-callback" />
-##Adding a callback when Ad has been displayed or clicked
+##Adding a callback when an Interstitial Ad is displayed or clicked
 
 In case you want to get a callback when an ad has been displayed or clicked, call startAppInterstitial.showAdWithListener("AdDisplayListener") and implement the following events:
 ```vb

@@ -1,23 +1,25 @@
-[**HOME**](Android-InApp-Unity-Documentation)
+[**HOME**](B4A-InApp-Unity-Documentation)
 
-[**Step 1, Adding the SDK files to your Unity project**](Android-InApp-Unity-Documentation#step1)
+[**Step 1, Adding the B4A Wrapper JAR to Your Project**](B4A-InApp-Documentation#step1)
 
-[**Step 2, Updating Your Manifest File**](Android-InApp-Unity-Documentation#step2)
+[**Step 2, Updating Your Manifest File**](B4A-InApp-Documentation#step2)
 
-[**Step 3, Updating your StartApp data file**](Android-InApp-Unity-Documentation#step3)
+[**Step 3, Initialization**](B4A-InApp-Documentation#step3)
 
-[**Showing a Splash Ad**](Android-InApp-Unity-Documentation#splash)
+[**Showing Return Ads**](B4A-InApp-Documentation#return)
 
-[**Showing Return Ads**](Android-InApp-Unity-Documentation#return)
+[**Showing a Splash Ad**](B4A-InApp-Documentation#splash)
 
-[**Showing Exit Ads**](Android-InApp-Unity-Documentation#exit)
+[**Showing Exit Ads**](B4A-InApp-Documentation#exit)
 
-[**Showing Interstitial Ads**](Android-InApp-Unity-Documentation#interstitial)
+[**Showing Interstitial Ads**](B4A-InApp-Documentation#interstitial)
 
-[**Showing Banners**](Android-InApp-Unity-Documentation#banners)
+[**Showing Banners**](B4A-InApp-Documentation#banners)
 
-[**Advanced Usage**](unity-android-advanced-usage)<br></br>
-  [Customizing your Banner](unity-android-advanced-usage#banner-type)<br></br> 
-  [Adding Callback when Ad has loaded](unity-android-advanced-usage#load-callback)<br></br> 
-  [Adding a callback when Ad has been displayed or clicked](unity-android-advanced-usage#close-callback)<br></br> 
-  [Customizing the Splash Screen](unity-android-advanced-usage#CustomizingSplashScreen)<br></br> 
+[**Enjoy Higher eCPM with Demographic-Targeted Ads**](B4A-InApp-Documentation#Demographic) 
+
+[**Advanced Usage**](B4A-android-advanced-usage)  
+  [Customizing your Banner](B4A-android-advanced-usage#banner-type)  
+  [Adding a callback when an Interstitial Ad is loaded](B4A-android-advanced-usage#load-callback)  
+  [Adding a callback when an Interstitial Ad is displayed or clicked](B4A-android-advanced-usage#close-callback)  
+  [Customizing the Splash Screen](B4A-android-advanced-usage#CustomizingSplashScreen)  

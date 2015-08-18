@@ -89,8 +89,8 @@ The last ``True`` parameter enables the ["Return Ads"](#return_ads) feature as e
 
 [Back to top](#top)
 
-<a name="return_ads" />
-##Return Ads
+<a name="return" />
+##Showing Return Ads
 The **Return Ad** is a new ad unit which is displayed once the user returns to your application after a certain period of time.  To minimize the intrusiveness, short time periods are ignored. For example, the Return Ad won't be displayed if the user leaves your application to take a short phone call before returning). 
 
 Return ads are enabled and activated by default. If you want to disable this feature, simply pass "False" as the 2th parameter of the ``sdk.init`` method:
@@ -125,9 +125,10 @@ startAppSplash.showSplash(FirstTime)
 
 
 <a name="exit" />
+##Showing Exit Ads
 StartApp Exit ad is displayed when the user leaves your application (usually by pressing the BACK button on the app's main activity).  
 
-##Adding an exit ad to your project
+####Adding an exit ad to your project
 **1.** Add the following line to the ``Sub Globals`` section
 ```vb
 Dim startAppInterstitial As StartAppAd

@@ -279,6 +279,11 @@ startAppInterstitial.loadAdWithAdPreferences(adPrefs)
 
 [Back to top](#top)
 
+<a name="SampleProject" />
+##Sample Project
+StartApp provides a sample integration project available on [GitHub](https://github.com/StartApp-SDK/StartApp_InApp_SDK_B4A_Example)
+
+[Back to top](#top)
 
 <a name="AdvancedUsage" />
 ##Advanced Usage

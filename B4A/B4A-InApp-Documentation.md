@@ -28,7 +28,7 @@ In order to add StartApp SDK for B4A to your application please follow the follo
 ##Step 2, Updating Your Manifest File  
 > **IMPORTANT:** This is a mandatory step
 
-Open the "Manifest Editor" ("Tools->Manifest Editor") and add the following permissions and activities at the end of your manifest file. 
+Open the "Manifest Editor" ("Project->Manifest Editor") and add the following permissions and activities at the end of your manifest file. 
 
 ####Permissions
 Mandatory Permissions:

@@ -28,7 +28,7 @@ In order to add StartApp SDK for B4A to your application please follow the follo
 ##Step 2, Updating Your Manifest File  
 > **IMPORTANT:** This is a mandatory step
 
-Open the "Manifest Editor" ("Tools->Manifest Editor") and add the following lines at the end of your manifest. 
+Open the "Manifest Editor" ("Tools->Manifest Editor") and add the following permissions and activities at the end of your manifest file. 
 
 ####Permissions
 Mandatory Permissions:
@@ -77,7 +77,7 @@ Dim sdk As StartAppSDK
 
 **2.** Call the SDK init method under the ``Sub Activity_Create(FirstTime As Boolean)`` method
 ```vb
-sdk.init(“Your App ID”, True)
+sdk.init("Your App ID", True)
 ```
 
 Replace __"Your App ID"__ with your own value provided in the [Publishers’ Portal](https://portal.startapp.com/#/signin).<br></br>
@@ -85,7 +85,7 @@ Replace __"Your App ID"__ with your own value provided in the [Publishers’ Por
 To find your application ID, click on the "Apps and Sites" tab on the left pane and choose the relevant ID from your app list:<br></br>
 <img src="./Android/images/android-appId.png" />
 
-The last ``True`` parameter enables the ["Return Ads"](#return_ads) feature as explained in the next section. If you want to disable this feature, simply pass ``False`` instead.
+The last ``True`` parameter enables the ["Return Ads"](#return) feature as explained in the next section. If you want to disable this feature, simply pass ``False`` instead.
 
 [Back to top](#top)
 
@@ -95,7 +95,7 @@ The **Return Ad** is a new ad unit which is displayed once the user returns to y
 
 Return ads are enabled and activated by default. If you want to disable this feature, simply pass "False" as the 2th parameter of the ``sdk.init`` method:
  ```vb
-sdk.init(“Your App ID”, False)
+sdk.init("Your App ID", False)
 ```
 
 [Back to top](#top)
@@ -183,8 +183,6 @@ startAppInterstitial.showAd
 [Back to top](#top)
 
 
-
-
 ####Showing Rewarded Video Ads
 Rewarded Ads are interstitial video ads that provide a reward to the user in exchange for watching an entire video ad. The reward might be in-app goods, virtual currency or any premium content provided by the application. Because users actually opt-in to watch a rewarded video and are granted with something valuable in return, Rewarded Ads are an effective and clean monetization solution for stronger user retention and keeping users engaged in your application for a longer amount of time.
 
@@ -239,7 +237,7 @@ autoBanner.addBannerWithPosition(bannerPositionToSet.BOTTOM)
 <img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerPositionToSet.BOTTOM  
 <img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerPositionToSet.TOP    
 
-For advanced usage, such as showing a specific banner type or hiding the banner, please refer to the [Advanced Usage](B4A-android-advanced-usage#banners).  
+For advanced usage, such as showing a specific banner type or hiding the banner, please refer to the [Advanced Usage](B4A-android-advanced-usage#banner-type).  
 
 [Back to top](#top)
 

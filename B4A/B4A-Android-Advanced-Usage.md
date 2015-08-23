@@ -35,13 +35,13 @@ bannerAuto.addBannerWithPositionAndType(bannerPositionToSet.BOTTOM,
 **Parameters**
 
 _BannerPosition_ - position of the banner. Can receive one of the following:  
-<br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerPositionToSet.BOTTOM  
-<br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerPositionToSet.TOP 
+<img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerPositionToSet.BOTTOM  
+<img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerPositionToSet.TOP   
 
-_BannerType_ - type of banner. Can receive one of the following:
-<br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerTypeToSet.AUTOMATIC
-<br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerTypeToSet.STANDARD
-<br></br><img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerTypeToSet.THREED
+_BannerType_ - type of banner. Can receive one of the following:  
+<img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerTypeToSet.AUTOMATIC  
+<img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerTypeToSet.STANDARD  
+<img src="./iOS/images/V.png" hspace="15px" width="12px" /> bannerTypeToSet.THREED  
 
 
 ###Hiding the Banner
@@ -52,7 +52,7 @@ In order to hide an already displayed banner, use the ``removeBannerFromPosition
 bannerAuto.removeBannerFromPosition(bannerPositionToSet.TOP)
 ```
 
-In order to show the banner again, simply use the ``addBannerWithPosition()`` method as described in ["Showing Banners"](B4A-InApp-Unity-Documentation#banners).
+In order to show the banner again, simply use the ``addBannerWithPosition()`` method as described in ["Showing Banners"](B4A-InApp-Documentation#banners).
 
 [Back to top](#top)
 
@@ -69,6 +69,8 @@ Sub AdEventListener_FailedToReceiveAd(ad1 As Ad)
  'place your code here
 End Sub
 ```
+
+Please note - please don't change the suffix of the methods above ("_ReceiveAd" and "_FailedToReceiveAd"). The prefix should be identical to the string passed to the loadAdWithListener method.
 
 <a name="show-callback" />
 ##Adding a callback when an Interstitial Ad is displayed or clicked
@@ -91,6 +93,8 @@ Sub AdDisplayListener_AdNotDisplayed(ad1 As Ad)
  'place your code here
 End Sub
 ```
+
+Please note - please don't change the suffix of the methods above ("_AdHidden", "_AdDisplayed", etc.). The prefix should be identical to the string passed to the loadAdWithListener method.
 
 [Back to top](#top)
 
